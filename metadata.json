@@ -1,0 +1,6 @@
+{
+  "name": "Solutec — Soluções Tecnológicas Inteligentes",
+  "description": "Marketing digital, criação de sites, tráfego pago, redes sociais, vídeos e imagens com drone para empresas da Bahia. Sua ideia, nossa tecnologia, mais resultados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
