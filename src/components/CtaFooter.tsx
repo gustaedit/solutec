@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { motion } from "motion/react";
 import { Logo } from "./Logo";
 import {
@@ -11,46 +11,52 @@ import {
 
 export function CtaSection() {
   return (
-    <section id="contato" className="bg-[#070B14] py-20 sm:py-24">
+    <section id="contato" className="bg-[#F7F3EC] py-16 sm:py-22">
       <div className="mx-auto max-w-[1200px] px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-[#2A3B5E] bg-gradient-to-b from-[#0E1626] to-[#070B14] p-8 shadow-[0_0_48px_rgba(31,99,230,0.12)] sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-3xl bg-[#1F63E6] p-8 text-white shadow-[0_20px_50px_rgba(31,99,230,0.25)] sm:p-12 lg:p-14"
         >
+          {/* Playful subtle warm decorative circles */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-0 h-[300px] w-[300px] rounded-full bg-[#1F63E6]/15 blur-3xl"
+            className="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-[#60A5FA]/30"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-20 right-24 h-44 w-44 rounded-full bg-[#FBBF24]/25"
           />
 
           <div className="relative z-10 flex max-w-[720px] flex-col items-start gap-5">
             <h2
-              className="text-[clamp(2rem,4vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.02em] text-[#F8FAFC]"
+              className="text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-white"
               style={{ textWrap: "balance" }}
             >
               Vamos colocar sua empresa para crescer?
             </h2>
-            <p className="max-w-[540px] text-[17px] leading-[1.6] text-[#94A3B8]">
-              Fale diretamente com nossa equipe e receba um orçamento
-              personalizado para a sua necessidade.
+            <p className="max-w-[540px] text-[17px] leading-[1.6] text-white/90">
+              Mande um oi no WhatsApp, conte como é o seu negócio e receba uma
+              proposta feita sob medida para você.
             </p>
 
-            <div className="flex flex-col items-start gap-4 pt-2">
+            <div className="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center sm:gap-6">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#1F63E6] px-8 py-3.5 text-[16px] font-semibold text-white transition-all duration-150 hover:bg-[#2A72FA] hover:shadow-[0_0_24px_rgba(31,99,230,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B9BFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1626]"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-white px-7 py-3.5 text-[16px] font-bold text-[#1F63E6] shadow-md transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Falar com a Solutec
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Falar com a Solutec no WhatsApp
               </a>
 
-              <p className="text-[15px] font-medium tabular-nums text-[#F8FAFC]">
-                WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
-              </p>
+              <div className="inline-flex items-center gap-2 text-[16px] font-bold tabular-nums text-white">
+                <Phone className="h-4 w-4 text-[#FDE68A]" aria-hidden="true" />
+                <span>{WHATSAPP_NUMBER_DISPLAY}</span>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -61,11 +67,11 @@ export function CtaSection() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#1D2A44] bg-[#070B14]">
+    <footer className="border-t border-[#E6DFD3] bg-[#FBF9F5]">
       <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-1.5">
           <Logo className="text-[20px]" />
-          <p className="text-[14px] text-[#94A3B8]">{SLOGAN}</p>
+          <p className="text-[14px] text-[#5A4A3A]">{SLOGAN}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px]">
@@ -73,14 +79,14 @@ export function Footer() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[#F8FAFC] transition-colors duration-150 hover:text-[#5B9BFF]"
+            className="font-bold text-[#1F63E6] transition-colors duration-150 hover:text-[#1652C7]"
           >
             {INSTAGRAM_HANDLE}
           </a>
-          <span className="text-[#1D2A44]" aria-hidden="true">
+          <span className="text-[#D6CCBC]" aria-hidden="true">
             ·
           </span>
-          <span className="tabular-nums text-[#94A3B8]">
+          <span className="font-semibold tabular-nums text-[#2D241C]">
             {WHATSAPP_NUMBER_DISPLAY}
           </span>
         </div>

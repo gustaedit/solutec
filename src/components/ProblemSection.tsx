@@ -1,27 +1,34 @@
-import { Compass, Globe, MessageSquareOff } from "lucide-react";
+import { Heart, Megaphone, Search } from "lucide-react";
 import { motion } from "motion/react";
 import { PAIN_POINTS } from "../content";
 import { Tilt3DCard } from "./Tilt3DCard";
 
-const PAIN_ICONS = [MessageSquareOff, Compass, Globe] as const;
+const PAIN_ICONS = [Heart, Megaphone, Search] as const;
 
 export function ProblemSection() {
   return (
-    <section className="border-y border-[#1D2A44] bg-[#0A1020] py-16 sm:py-20 lg:py-24">
+    <section className="border-y border-[#E6DFD3] bg-[#EFE9DF] py-16 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-6">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[720px]"
+          className="max-w-[740px]"
         >
+          <p className="text-[13px] font-bold tracking-[0.03em] text-[#C2540A]">
+            O problema mais comum
+          </p>
           <h2
-            className="text-[clamp(1.875rem,3.4vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F8FAFC]"
+            className="mt-2 text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#2D241C]"
             style={{ textWrap: "balance" }}
           >
-            Seu Instagram posta, mas não vende?
+            Você posta no Instagram todo dia, mas o celular não toca?
           </h2>
+          <p className="mt-3 text-[16px] leading-[1.6] text-[#5A4A3A]">
+            Isso acontece quando falta um caminho claro ligando o que você
+            mostra até o cliente chamar para comprar.
+          </p>
         </motion.div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -30,7 +37,7 @@ export function ProblemSection() {
             return (
               <motion.div
                 key={point.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
@@ -42,16 +49,18 @@ export function ProblemSection() {
               >
                 <Tilt3DCard
                   enableTilt={false}
-                  className="flex w-full flex-col gap-4 rounded-xl border border-[#1D2A44] p-7"
+                  className={`flex w-full flex-col gap-4 rounded-2xl border ${point.border} ${point.bg} p-7 shadow-sm`}
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#1D2A44] bg-[#11203D] text-[#5B9BFF]">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm ${point.badge}`}
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                   </div>
                   <article className="flex flex-col gap-2">
-                    <h3 className="font-display text-[20px] font-semibold leading-[1.25] text-[#F8FAFC]">
+                    <h3 className="font-display text-[20px] font-bold leading-[1.25] text-[#2D241C]">
                       {point.title}
                     </h3>
-                    <p className="text-[15px] leading-[1.6] text-[#94A3B8]">
+                    <p className="text-[15px] leading-[1.6] text-[#5A4A3A]">
                       {point.description}
                     </p>
                   </article>

@@ -1,162 +1,184 @@
-import { useRef, useState, type MouseEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { motion } from "motion/react";
-import { FUNNEL_STEPS, WHATSAPP_URL } from "../content";
+import { FUNNEL_STEPS, HERO_SLIDES, WHATSAPP_URL } from "../content";
 import { Tilt3DCard } from "./Tilt3DCard";
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [lightPos, setLightPos] = useState({ x: 65, y: 35 });
+  const [slideIdx, setSlideIdx] = useState(0);
 
-  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    const el = sectionRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = el.getBoundingClientRect();
-    setLightPos({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentSlide = HERO_SLIDES[slideIdx];
 
   return (
     <section
       id="topo"
-      ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      className="relative overflow-hidden bg-[#070B14] py-16 sm:py-22 lg:py-28"
+      className="relative overflow-hidden bg-[#F7F3EC] pt-8 pb-16 sm:pt-12 sm:pb-20"
     >
-      {/* Architectural technical grid with radial edge fade */}
-      <div
-        aria-hidden="true"
-        className="hero-tech-grid pointer-events-none absolute inset-0 opacity-70"
-      />
+      {/* Split lively Bahia showcase inspired by warm editorial photography */}
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-stretch gap-8 px-6 lg:grid-cols-12 lg:gap-10">
+        {/* Left: Living Photo Gallery Carousel */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="relative min-h-[340px] overflow-hidden rounded-3xl border border-[#E6DFD3] bg-[#EFE9DF] shadow-[0_18px_45px_rgba(45,36,28,0.08)] sm:min-h-[440px] lg:col-span-7"
+        >
+          {HERO_SLIDES.map((slide, index) => (
+            <img
+              key={slide.image}
+              src={slide.image}
+              alt={slide.caption}
+              referrerPolicy="no-referrer"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                index === slideIdx ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
 
-      {/* Cursor-reactive volumetric blue light */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(560px circle at ${lightPos.x}% ${lightPos.y}%, rgba(31, 99, 230, 0.16), transparent 65%)`,
-        }}
-      />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#1E1710]/75 via-[#1E1710]/15 to-transparent"
+          />
 
-      <div className="relative z-10 mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-14">
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-7">
+            <div className="max-w-[480px]">
+              <p className="text-[12px] font-bold tracking-[0.04em] text-[#FDE68A] uppercase">
+                {currentSlide.tag}
+              </p>
+              <p className="mt-1 text-[15px] leading-[1.45] font-medium text-white sm:text-[16px]">
+                {currentSlide.caption}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setSlideIdx(
+                    (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                  )
+                }
+                aria-label="Foto anterior"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#2D241C] shadow transition-colors hover:bg-white"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+                }
+                aria-label="Próxima foto"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#2D241C] shadow transition-colors hover:bg-white"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right: Warm Editorial Headline Panel */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-6 lg:col-span-7"
+          transition={{ duration: 0.48, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col justify-center rounded-3xl border border-[#E6DFD3] bg-[#FFFFFF] p-7 shadow-[0_18px_45px_rgba(45,36,28,0.06)] sm:p-10 lg:col-span-5"
         >
-          <p className="text-[13px] font-semibold tracking-[0.04em] text-[#5B9BFF]">
-            Marketing Digital e Produção Audiovisual · Bahia
+          <p className="text-[13px] font-bold tracking-[0.03em] text-[#4D7C3F]">
+            Bahia · Sites, Anúncios, Vídeos e Drone
           </p>
 
           <h1
-            className="text-[clamp(2.375rem,4.6vw,4.1rem)] font-bold leading-[1.06] tracking-[-0.02em] text-[#F8FAFC]"
+            className="mt-3 text-[clamp(2rem,3.6vw,2.85rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#2D241C]"
             style={{ textWrap: "balance" }}
           >
-            Sua empresa pronta para crescer.
+            Fazemos sua empresa aparecer e vender mais.
           </h1>
 
-          <p className="max-w-[560px] text-[17px] leading-[1.6] text-[#94A3B8] sm:text-[18px]">
-            Unimos criação de sites, tráfego pago, gestão de redes sociais,
-            vídeos profissionais e captação com drone para posicionar e gerar
-            vendas para empresas na Bahia.
+          <p className="mt-4 text-[16px] leading-[1.6] text-[#5A4A3A]">
+            Criamos seu site, colocamos anúncios na internet, cuidamos do seu
+            Instagram e gravamos vídeos e fotos com drone para trazer clientes
+            direto para o seu WhatsApp.
           </p>
 
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <div className="mt-7 flex flex-col gap-3">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#1F63E6] px-7 py-3.5 text-[16px] font-semibold text-white transition-all duration-150 hover:bg-[#2A72FA] hover:shadow-[0_0_24px_rgba(31,99,230,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B9BFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070B14]"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1F63E6] px-6 py-3.5 text-[15px] font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#1652C7] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F63E6]"
             >
-              Pedir orçamento
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Pedir orçamento no WhatsApp
             </a>
 
             <a
               href="#servicos"
-              className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap shrink-0 rounded-lg border border-[#1D2A44] bg-transparent px-7 py-3.5 text-[16px] font-semibold text-[#F8FAFC] transition-colors duration-150 hover:border-[#5B9BFF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B9BFF]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#8B9A6B] bg-transparent px-6 py-3 text-[15px] font-semibold text-[#4D5E38] transition-colors duration-150 hover:bg-[#8B9A6B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B9A6B]"
             >
-              Ver serviços
+              Ver o que fazemos
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </motion.div>
+      </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5"
-        >
-          <Tilt3DCard
-            intensity={7}
-            className="rounded-2xl border border-[#1D2A44] p-7 shadow-2xl sm:p-8"
-          >
-            <aside
-              aria-label="O caminho até a venda"
-              style={{ transform: "translateZ(20px)" }}
-            >
-              <p className="font-display text-[14px] font-semibold tracking-[0.02em] text-[#5B9BFF]">
-                O caminho até a venda
-              </p>
+      {/* Playful 3-step visual journey strip */}
+      <div className="mx-auto mt-10 max-w-[1200px] px-6">
+        <div className="rounded-3xl border border-[#E6DFD3] bg-[#FFFFFF] p-6 shadow-[0_10px_30px_rgba(45,36,28,0.04)] sm:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-6">
+            <h2 className="font-display text-[20px] font-bold text-[#2D241C] sm:text-[22px]">
+              Como trazemos novos clientes para você
+            </h2>
+            <p className="text-[14px] font-medium text-[#6B5B4E]">
+              Simples de entender, do primeiro clique até a conversa
+            </p>
+          </div>
 
-              <div className="relative mt-7 flex flex-col gap-7">
-                {/* Vertical animated luminous connector */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-3 bottom-3 left-[11px] w-px overflow-hidden bg-[#1D2A44]"
-                >
-                  <motion.div
-                    className="h-1/2 w-full bg-gradient-to-b from-transparent via-[#5B9BFF] to-transparent"
-                    animate={{ y: ["-100%", "220%"] }}
-                    transition={{
-                      duration: 2.8,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  />
-                </div>
-
-                {FUNNEL_STEPS.map((step, index) => (
-                  <div
-                    key={step.id}
-                    className="relative flex items-start gap-4 pl-9"
-                    style={{ transform: `translateZ(${12 + index * 6}px)` }}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {FUNNEL_STEPS.map((step, idx) => (
+              <Tilt3DCard
+                key={step.id}
+                intensity={4}
+                className={`rounded-2xl border ${step.accentBorder} ${step.accentBg} p-5`}
+              >
+                <div className="flex items-start gap-4">
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white font-display text-[17px] font-extrabold shadow-sm ${step.accentText}`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute top-1 left-0 flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[11px] font-semibold tabular-nums ${
-                        index === FUNNEL_STEPS.length - 1
-                          ? "border-[#5B9BFF] bg-[#1F63E6] text-white"
-                          : "border-[#2A3B5E] bg-[#0E1626] text-[#5B9BFF]"
-                      }`}
-                    >
-                      {index + 1}
-                    </span>
-
-                    <div className="flex flex-col gap-1">
-                      <h2
-                        className={`font-display text-[20px] font-semibold leading-[1.2] ${
-                          index === FUNNEL_STEPS.length - 1
-                            ? "text-[#5B9BFF]"
-                            : "text-[#F8FAFC]"
-                        }`}
-                      >
-                        {step.title}
-                      </h2>
-                      <p className="text-[14px] leading-[1.55] text-[#94A3B8]">
-                        {step.description}
-                      </p>
-                    </div>
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[17px] font-bold text-[#2D241C]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-[1.55] text-[#5A4A3A]">
+                      {step.description}
+                    </p>
                   </div>
-                ))}
-              </div>
-            </aside>
-          </Tilt3DCard>
-        </motion.div>
+                </div>
+                {idx < FUNNEL_STEPS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="mt-3 hidden text-[12px] font-semibold text-[#6B5B4E] md:block"
+                  />
+                )}
+              </Tilt3DCard>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
